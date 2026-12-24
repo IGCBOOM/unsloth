@@ -12,6 +12,7 @@ import { useT } from "@/i18n";
 import { TrashIcon } from "@/lib/hugeicons-derived";
 import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { LinkedFoldersManager } from "@/features/rag/components/linked-folders-manager";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { setChatProjectWorkingFolder, setChatProjectWorkingFolderPath } from "../api/chat-api";
 import { forgetProjectSkills, holdSendsFor } from "../api/project-skills";
@@ -176,6 +177,12 @@ export function ProjectSettingsPanel({ project, showFolder = false, onDelete, cl
           </div>
         )}
       </div>
+      <ProjectSettingsSection
+        title={t("projectDialog.sourceFolders.title")}
+        hint={t("projectDialog.sourceFolders.description")}
+      >
+        <LinkedFoldersManager scope={{ type: "project", id: project.id }} />
+      </ProjectSettingsSection>
       <Button type="button" variant="destructive" className="self-start" onClick={onDelete}>
         <HugeiconsIcon icon={TrashIcon} strokeWidth={1.75} data-icon="inline-start" />
         {t("projectsPage.deleteProject")}
